@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickBite – Order Delicious Food Online</title>
+  <meta name="description" content="QuickBite is your go-to online food delivery platform. Browse delicious food from multiple categories, manage your cart, and order in minutes — no signup needed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="logo-home">
+        <span class="logo-icon">🔥</span>
+        <span class="logo-text">Quick<span class="logo-accent">Bite</span></span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-link auth-btn" id="auth-btn" style="font-weight: 700; color: var(--orange); margin-right: 8px;">Sign In</a>
+        <a href="#" class="nav-link auth-btn hidden" id="user-btn" style="font-weight: 700; margin-right: 8px;">Hi, User</a>
+        <button class="cart-btn" id="cart-toggle-btn" aria-label="Open Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Fast Delivery · No Signup Needed</div>
+      <h1>Craving Something <span class="hero-accent">Delicious?</span></h1>
+      <p class="hero-subtitle">Order from the finest restaurants around you. Fresh, hot, and delivered right to your door — in minutes.</p>
+      <div class="hero-search">
+        <input type="text" id="search-input" placeholder="Search for food, cuisines..." aria-label="Search food" />
+        <button class="search-btn" id="search-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Menu Items</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">30 min</span><span class="stat-label">Avg Delivery</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4.8★</span><span class="stat-label">Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MENU SECTION ═══════════════════ -->
+  <section class="menu-section" id="menu">
+    <div class="section-header">
+      <p class="section-tagline">What's on the table</p>
+      <h2 class="section-title">Our <span class="accent">Menu</span></h2>
+      <p class="section-desc">Explore our handcrafted menu — from crispy starters to indulgent desserts, every bite is a celebration.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="categories-wrapper">
+      <div class="categories" id="categories-bar" role="tablist">
+        <button class="cat-btn active" data-cat="all" role="tab" aria-selected="true">🍽️ All</button>
+        <button class="cat-btn" data-cat="starters" role="tab">🥗 Starters</button>
+        <button class="cat-btn" data-cat="main" role="tab">🍛 Main Course</button>
+        <button class="cat-btn" data-cat="biryani" role="tab">🍚 Biryani</button>
+        <button class="cat-btn" data-cat="desserts" role="tab">🍨 Desserts</button>
+        <button class="cat-btn" data-cat="beverages" role="tab">🥤 Beverages</button>
+        <button class="cat-btn" data-cat="combos" role="tab">📦 Combos</button>
+      </div>
+    </div>
+
+    <!-- No Results -->
+    <div class="no-results hidden" id="no-results">
+      <div class="no-results-icon">🔍</div>
+      <p>No items found for "<span id="search-term"></span>"</p>
+      <button class="btn-secondary" id="clear-search-btn">Clear Search</button>
+    </div>
+
+    <!-- Food Grid -->
+    <div class="food-grid" id="food-grid"></div>
+  </section>
+
+  <!-- ═══════════════════ REVIEWS SECTION ═══════════════════ -->
+  <section class="reviews-section" id="reviews">
+    <div class="section-header">
+      <p class="section-tagline">What our customers say</p>
+      <h2 class="section-title">Customer <span class="accent">Reviews</span></h2>
+    </div>
+    <div class="reviews-grid" id="reviews-grid"></div>
+
+    <!-- Review Form -->
+    <div class="review-form-container">
+      <h3>Share Your Experience</h3>
+      <form class="review-form" id="review-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reviewer-name">Your Name</label>
+            <input type="text" id="reviewer-name" placeholder="e.g. Priya S." required />
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <div class="star-rating" id="star-rating" role="group" aria-label="Rating">
+              <span class="star" data-val="1" tabindex="0">★</span>
+              <span class="star" data-val="2" tabindex="0">★</span>
+              <span class="star" data-val="3" tabindex="0">★</span>
+              <span class="star" data-val="4" tabindex="0">★</span>
+              <span class="star" data-val="5" tabindex="0">★</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reviewer-comment">Your Review</label>
+          <textarea id="reviewer-comment" placeholder="Tell us about your experience..." rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" id="submit-review-btn">Post Review ✨</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CONTACT / FOOTER STRIP ═══════════════════ -->
+  <section class="contact-strip" id="contact">
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Call Us</h4>
+          <p>+91 98765 43210</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h4>Email</h4>
+          <p>support@quickbite.in</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Location</h4>
+          <p>Chennai, Tamil Nadu</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div>
+          <h4>Hours</h4>
+          <p>Daily 9 AM – 11 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text footer-logo">Quick<span class="logo-accent">Bite</span></span>
+        <p>Fast. Fresh. Delicious.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2025 QuickBite. All rights reserved. Made with ❤️ for food lovers.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════ CART SIDEBAR ═══════════════════ -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h2>Your Cart 🛒</h2>
+      <button class="cart-close-btn" id="cart-close-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon">🛍️</div>
+        <p>Your cart is empty</p>
+        <span>Add some delicious items!</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+        <div class="summary-row"><span>Delivery Fee</span><span id="delivery-fee">₹40</span></div>
+        <div class="summary-row"><span>Taxes (5%)</span><span id="taxes">₹0</span></div>
+        <div class="summary-row total"><span>Total</span><span id="cart-total">₹40</span></div>
+      </div>
+      <button class="btn-primary full-width" id="checkout-btn">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════ ORDER MODAL ═══════════════════ -->
+  <div class="modal-backdrop" id="order-backdrop"></div>
+  <div class="modal" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <button class="modal-close-btn" id="order-modal-close" aria-label="Close">✕</button>
+    <div class="modal-header">
+      <h2 id="order-modal-title">Complete Your Order 📋</h2>
+      <p>Just a few details and your food is on the way!</p>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="order-summary" id="order-summary-list"></div>
+
+    <form class="order-form" id="order-form" novalidate>
+      <div class="form-section-title">📦 Delivery Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cust-name">Full Name *</label>
+          <input type="text" id="cust-name" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="cust-phone">Phone Number *</label>
+          <input type="tel" id="cust-phone" placeholder="+91 XXXXX XXXXX" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cust-address">Delivery Address *</label>
+        <textarea id="cust-address" placeholder="House no., Street, Area, City, PIN" rows="2" required></textarea>
+      </div>
+      <div class="form-section-title">💳 Payment Method</div>
+      <div class="payment-options" role="radiogroup" aria-label="Payment method">
+        <label class="payment-option selected" id="pay-cod-label">
+          <input type="radio" name="payment" value="cod" checked id="pay-cod" />
+          <span class="pay-icon">💵</span>
+          <span>Cash on Delivery</span>
+        </label>
+        <label class="payment-option" id="pay-upi-label">
+          <input type="radio" name="payment" value="upi" id="pay-upi" />
+          <span class="pay-icon">📲</span>
+          <span>UPI / GPay</span>
+        </label>
+        <label class="payment-option" id="pay-card-label">
+          <input type="radio" name="payment" value="card" id="pay-card" />
+          <span class="pay-icon">💳</span>
+          <span>Card Payment</span>
+        </label>
+      </div>
+      <div class="order-total-bar">
+        <span>Total Payable</span>
+        <span class="order-total-val" id="order-total-val">₹0</span>
+      </div>
+      <button type="submit" class="btn-primary full-width" id="place-order-btn">🚀 Place Order</button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════ ORDER CONFIRMATION ═══════════════════ -->
+  <div class="modal-backdrop" id="confirm-backdrop"></div>
+  <div class="confirm-modal" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="confirm-animation">
+      <div class="confirm-circle">
+        <svg class="checkmark" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+    </div>
+    <h2>Order Placed! 🎉</h2>
+    <p class="confirm-id">Order ID: <strong id="order-id-display"></strong></p>
+    <p class="confirm-msg">Your delicious food is being prepared and will be delivered in approximately <strong>25–35 minutes</strong>.</p>
+    <div class="confirm-details" id="confirm-details"></div>
+    <div class="confirm-tracker">
+      <div class="tracker-step active" id="step-confirmed">
+        <div class="tracker-dot"></div>
+        <span>Order Confirmed</span>
+      </div>
+      <div class="tracker-line"></div>
+      <div class="tracker-step" id="step-preparing">
+        <div class="tracker-dot"></div>
+        <span>Preparing</span>
+      </div>
+      <div class="tracker-line"></div>
+      <div class="tracker-step" id="step-delivery">
+        <div class="tracker-dot"></div>
+        <span>Out for Delivery</span>
+      </div>
+      <div class="tracker-line"></div>
+      <div class="tracker-step" id="step-delivered">
+        <div class="tracker-dot"></div>
+        <span>Delivered</span>
+      </div>
+    </div>
+    <button class="btn-primary" id="confirm-close-btn">Continue Browsing 🍽️</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

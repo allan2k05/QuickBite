@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Sign Up - QuickBite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: var(--bg) url('hero_banner.png') center/cover no-repeat;
+    }
+    .auth-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(13,13,15,0.85) 0%, rgba(13,13,15,0.95) 100%);
+      backdrop-filter: blur(8px);
+      z-index: 1;
+    }
+    .auth-container {
+      position: relative; z-index: 2;
+      width: min(420px, 92vw);
+      background: var(--bg2);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), var(--shadow-glow);
+      overflow: hidden;
+    }
+    .auth-header {
+      text-align: center;
+      padding: 32px 32px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .auth-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; margin-bottom: 8px;
+    }
+    .auth-header p {
+      font-size: 0.9rem; color: var(--text-sec);
+    }
+    .auth-tabs {
+      display: flex; border-bottom: 1px solid var(--border);
+    }
+    .auth-tab {
+      flex: 1; text-align: center; padding: 16px;
+      font-weight: 700; font-size: 0.95rem; color: var(--text-sec);
+      cursor: pointer; transition: var(--transition);
+      background: var(--surface);
+    }
+    .auth-tab.active {
+      color: var(--orange); background: var(--bg2);
+      border-bottom: 2px solid var(--orange);
+    }
+    .auth-form-wrap {
+      padding: 32px;
+    }
+    .auth-form { display: none; animation: fadeIn 0.4s ease; }
+    .auth-form.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .auth-form .form-group { margin-bottom: 20px; }
+    .auth-form label { display: block; margin-bottom: 8px; }
+    .auth-form input {
+      width: 100%; background: var(--bg3); border: 1px solid var(--border);
+      color: var(--text-pri); padding: 14px 16px; border-radius: var(--radius-sm);
+      font-size: 0.95rem; outline: none; transition: var(--transition);
+    }
+    .auth-form input:focus { border-color: var(--orange); box-shadow: 0 0 12px rgba(255,107,43,0.15); }
+    .logo-back {
+      position: absolute; top: 24px; left: 24px; z-index: 2;
+      display: flex; align-items: center; gap: 8px; font-weight: 700;
+      color: var(--text-sec);
+    }
+    .logo-back:hover { color: var(--orange); }
+  </style>
+</head>
+<body>
+  <div class="auth-overlay"></div>
+  
+  <a href="index.html" class="logo-back">
+    <span>← Back to Home</span>
+  </a>
+
+  <div class="auth-container">
+    <div class="auth-header">
+      <h1><span class="logo-icon">🔥</span> Quick<span class="accent">Bite</span></h1>
+      <p>Welcome to the best food delivery</p>
+    </div>
+    
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tab-login">Sign In</div>
+      <div class="auth-tab" id="tab-register">Sign Up</div>
+    </div>
+
+    <div class="auth-form-wrap">
+      <!-- Login Form -->
+      <form class="auth-form active" id="form-login">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-primary full-width" id="btn-login">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form" id="form-register">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="Priya Sharma" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-pass" placeholder="•••••••• (min 6 chars)" minlength="6" required />
+        </div>
+        <button type="submit" class="btn-primary full-width" id="btn-register">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API = 'http://localhost:3000/api';
+    
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const formLogin = document.getElementById('form-login');
+    const formRegister = document.getElementById('form-register');
+    const toast = document.getElementById('toast');
+
+    let toastTimer;
+    function showToast(msg, type = "success") {
+      toast.textContent = msg;
+      toast.className = `toast show ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    tabLogin.addEventListener('click', () => {
+      tabLogin.classList.add('active'); tabRegister.classList.remove('active');
+      formLogin.classList.add('active'); formRegister.classList.remove('active');
+    });
+
+    tabRegister.addEventListener('click', () => {
+      tabRegister.classList.add('active'); tabLogin.classList.remove('active');
+      formRegister.classList.add('active'); formLogin.classList.remove('active');
+    });
+
+    formLogin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-pass').value;
+      const btn = document.getElementById('btn-login');
+      
+      btn.disabled = true; btn.textContent = 'Signing in...';
+      try {
+        const res = await fetch(`${API}/auth/login`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          localStorage.setItem('qb_user', JSON.stringify(data.data));
+          window.location.href = 'index.html';
+        } else {
+          showToast(data.message, 'error');
+        }
+      } catch (err) {
+        showToast('Network error', 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Sign In';
+      }
+    });
+
+    formRegister.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-pass').value;
+      const btn = document.getElementById('btn-register');
+
+      btn.disabled = true; btn.textContent = 'Creating...';
+      try {
+        const res = await fetch(`${API}/auth/register`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          localStorage.setItem('qb_user', JSON.stringify(data.data));
+          showToast('Registered successfully! Redirecting...');
+          setTimeout(() => window.location.href = 'index.html', 1500);
+        } else {
+          showToast(data.message, 'error');
+        }
+      } catch (err) {
+        showToast('Network error', 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>
